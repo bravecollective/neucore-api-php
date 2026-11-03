@@ -9,6 +9,7 @@
 - Copy the OpenAPI definition file from a [release](https://github.com/tkhamez/neucore/releases) from
   `web/application-api-3.yml` to `application-api-3.yml`, or fetch it from a running application, e.g.:
   ```shell
+  test -f application-api-3.yml && rm application-api-3.yml
   wget https://account.bravecollective.com/application-api-3.yml
   ```
 
@@ -24,7 +25,7 @@
 
 - Add the directories `lib` and `docs`:
   ```shell
-  git add lib docs
+  git add lib docs README.md
   ```
 
 - Revert changes in `.gitignore` and `composer.json`:
@@ -39,5 +40,5 @@
 
 - Commit everything, adjust the version in the commit message:
   ```shell
-  git commit -a -m "Update client to Neucore version 3.0.0, generated with OpenAPI Generator $GENERATOR_VERSION."
+  git commit -a -m "Update client to Neucore version 3.2.0, generated with OpenAPI Generator $GENERATOR_VERSION."
   ```
