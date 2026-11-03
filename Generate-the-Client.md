@@ -35,12 +35,8 @@
 - In `README.md`, undo all changes above `### Manual Installation` and increase the version for
   `bravecollective/neucore-api`.
 
-- Add the directories `lib` and `docs`:
+- Commit everything:
   ```shell
-  git add lib docs README.md Generate-the-Client.md
-  ```
-
-- Commit everything, adjust the version in the commit message:
-  ```shell
-  git commit -a -m "Update client to Neucore version 3.2.0, generated with OpenAPI Generator $GENERATOR_VERSION."
+  git add .
+  git commit -a -m "Update client, generated with OpenAPI Generator $GENERATOR_VERSION."
   ```
