@@ -19,6 +19,7 @@ All URIs are relative to https://localhost/api, except if the operation defines 
 | [**playerWithCharactersV1()**](ApplicationCharactersApi.md#playerWithCharactersV1) | **GET** /app/v1/player-with-characters/{characterId} | Returns the player account to which the character ID belongs with all characters. |
 | [**playersV1()**](ApplicationCharactersApi.md#playersV1) | **POST** /app/v1/players | Returns player accounts identified by character IDs. Can contain the same player several times. |
 | [**removedCharactersV1()**](ApplicationCharactersApi.md#removedCharactersV1) | **GET** /app/v1/removed-characters/{characterId} | Returns all characters that were removed from the player account to which the character ID belongs. |
+| [**serviceAccountsV1()**](ApplicationCharactersApi.md#serviceAccountsV1) | **GET** /app/v1/service-accounts/{characterId} | Returns the service accounts of the player account to which the character ID belongs. |
 
 
 ## `characterListV1()`
@@ -787,6 +788,66 @@ try {
 ### Return type
 
 [**\Brave\NeucoreApi\Model\RemovedCharacter[]**](../Model/RemovedCharacter.md)
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `serviceAccountsV1()`
+
+```php
+serviceAccountsV1($character_id): \Brave\NeucoreApi\Model\ServiceAccount[]
+```
+
+Returns the service accounts of the player account to which the character ID belongs.
+
+Needs role: app-services.<br>Only accounts from active service plugins are returned, which can be none.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = Brave\NeucoreApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Brave\NeucoreApi\Api\ApplicationCharactersApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$character_id = 56; // int | EVE character ID of any character of the player account.
+
+try {
+    $result = $apiInstance->serviceAccountsV1($character_id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ApplicationCharactersApi->serviceAccountsV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **character_id** | **int**| EVE character ID of any character of the player account. | |
+
+### Return type
+
+[**\Brave\NeucoreApi\Model\ServiceAccount[]**](../Model/ServiceAccount.md)
 
 ### Authorization
 

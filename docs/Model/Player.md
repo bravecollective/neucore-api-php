@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**has_password** | **bool** | Whether a password for password login has been set. | [optional]
 **service_accounts** | [**\Brave\NeucoreApi\Model\ServiceAccount[]**](ServiceAccount.md) | External service accounts (API: not included by default) | [optional]
 **character_id** | **int** | ID of main character (API: not included by default) | [optional]
 **corporation_name** | **string** | Corporation of main character (API: not included by default) | [optional]
