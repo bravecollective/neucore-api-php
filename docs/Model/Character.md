@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **valid_token_time** | **\DateTime** | Date and time when the valid token property of the default token was last changed. | [optional]
 **token_last_checked** | **\DateTime** | Date and time when the default token was last checked. | [optional]
 **id** | **int** | EVE character ID. |
-**name** | **string** | EVE character name. |
-**main** | **bool** |  | [optional]
+**name** | **string** | EVE character name. | [default to '']
+**main** | **bool** |  | [optional] [default to false]
 **esi_tokens** | [**\Brave\NeucoreApi\Model\EsiToken[]**](EsiToken.md) | ESI tokens of the character (API: not included by default). | [optional]
 **created** | **\DateTime** |  | [optional]
 **last_update** | **\DateTime** | Last ESI update. | [optional]
