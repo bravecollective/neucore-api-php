@@ -13,6 +13,7 @@ All URIs are relative to https://localhost/api, except if the operation defines 
 | [**corpGroupsV1()**](ApplicationGroupsApi.md#corpGroupsV1) | **GET** /app/v1/corp-groups/{cid} | Return groups of the corporation. |
 | [**corpGroupsV2()**](ApplicationGroupsApi.md#corpGroupsV2) | **GET** /app/v2/corp-groups/{cid} | Return groups of the corporation. |
 | [**groupMembersV1()**](ApplicationGroupsApi.md#groupMembersV1) | **GET** /app/v1/group-members/{groupId} | Returns the main character IDs from all group members. |
+| [**groupV1()**](ApplicationGroupsApi.md#groupV1) | **GET** /app/v1/group/{id} | Returns a single group with all properties. |
 | [**groupsBulkV1()**](ApplicationGroupsApi.md#groupsBulkV1) | **POST** /app/v1/groups | Return groups of multiple players, identified by one of their character IDs. |
 | [**groupsV1()**](ApplicationGroupsApi.md#groupsV1) | **GET** /app/v1/groups/{cid} | Return groups of the character&#39;s player account. |
 | [**groupsV2()**](ApplicationGroupsApi.md#groupsV2) | **GET** /app/v2/groups/{cid} | Return groups of the character&#39;s player account. |
@@ -427,6 +428,66 @@ try {
 ### Return type
 
 **int[]**
+
+### Authorization
+
+[BearerAuth](../../README.md#BearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+[[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
+[[Back to Model list]](../../README.md#models)
+[[Back to README]](../../README.md)
+
+## `groupV1()`
+
+```php
+groupV1($id): \Brave\NeucoreApi\Model\Group
+```
+
+Returns a single group with all properties.
+
+Needs role: app-groups.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+
+// Configure Bearer authorization: BearerAuth
+$config = Brave\NeucoreApi\Configuration::getDefaultConfiguration()->setAccessToken('YOUR_ACCESS_TOKEN');
+
+
+$apiInstance = new Brave\NeucoreApi\Api\ApplicationGroupsApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$id = 56; // int | Group ID.
+
+try {
+    $result = $apiInstance->groupV1($id);
+    print_r($result);
+} catch (Exception $e) {
+    echo 'Exception when calling ApplicationGroupsApi->groupV1: ', $e->getMessage(), PHP_EOL;
+}
+```
+
+### Parameters
+
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **id** | **int**| Group ID. | |
+
+### Return type
+
+[**\Brave\NeucoreApi\Model\Group**](../Model/Group.md)
 
 ### Authorization
 

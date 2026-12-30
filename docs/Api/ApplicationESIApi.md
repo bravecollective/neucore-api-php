@@ -200,7 +200,7 @@ try {
 ## `esiPostV1()`
 
 ```php
-esiPostV1($esi_path_query, $datasource, $body, $neucore_eve_character, $neucore_eve_login): string
+esiPostV1($esi_path_query, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource): string
 ```
 
 See POST /app/v2/esi. The only difference are the return values in case of errors.
@@ -222,14 +222,16 @@ $apiInstance = new Brave\NeucoreApi\Api\ApplicationESIApi(
     new GuzzleHttp\Client(),
     $config
 );
-$esi_path_query = 'esi_path_query_example'; // string
-$datasource = 'datasource_example'; // string
+$esi_path_query = 'esi_path_query_example'; // string | The ESI path and query string (without the datasource parameter).
 $body = 'body_example'; // string | 
 $neucore_eve_character = 'neucore_eve_character_example'; // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource'
 $neucore_eve_login = 'neucore_eve_login_example'; // string | The EVE login name from which the token should be used, defaults to core.default.
+$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default.
+$accept_language = 'accept_language_example'; // string
+$datasource = 'datasource_example'; // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token.
 
 try {
-    $result = $apiInstance->esiPostV1($esi_path_query, $datasource, $body, $neucore_eve_character, $neucore_eve_login);
+    $result = $apiInstance->esiPostV1($esi_path_query, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ApplicationESIApi->esiPostV1: ', $e->getMessage(), PHP_EOL;
@@ -240,11 +242,13 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **esi_path_query** | **string**|  | |
-| **datasource** | **string**|  | |
+| **esi_path_query** | **string**| The ESI path and query string (without the datasource parameter). | |
 | **body** | **string**|  | |
 | **neucore_eve_character** | **string**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] |
 | **neucore_eve_login** | **string**| The EVE login name from which the token should be used, defaults to core.default. | [optional] |
+| **x_compatibility_date** | **string**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] |
+| **accept_language** | **string**|  | [optional] |
+| **datasource** | **string**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] |
 
 ### Return type
 
@@ -266,7 +270,7 @@ try {
 ## `esiPostV2()`
 
 ```php
-esiPostV2($esi_path_query, $datasource, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language): string
+esiPostV2($esi_path_query, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource): string
 ```
 
 Same as GET /app/v2/esi, but for POST requests.
@@ -288,16 +292,16 @@ $apiInstance = new Brave\NeucoreApi\Api\ApplicationESIApi(
     new GuzzleHttp\Client(),
     $config
 );
-$esi_path_query = 'esi_path_query_example'; // string
-$datasource = 'datasource_example'; // string
+$esi_path_query = 'esi_path_query_example'; // string | The ESI path and query string (without the datasource parameter).
 $body = 'body_example'; // string | JSON encoded data.
 $neucore_eve_character = 'neucore_eve_character_example'; // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource'
 $neucore_eve_login = 'neucore_eve_login_example'; // string | The EVE login name from which the token should be used, defaults to core.default.
-$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date.
+$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default.
 $accept_language = 'accept_language_example'; // string
+$datasource = 'datasource_example'; // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token.
 
 try {
-    $result = $apiInstance->esiPostV2($esi_path_query, $datasource, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language);
+    $result = $apiInstance->esiPostV2($esi_path_query, $body, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ApplicationESIApi->esiPostV2: ', $e->getMessage(), PHP_EOL;
@@ -308,13 +312,13 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **esi_path_query** | **string**|  | |
-| **datasource** | **string**|  | |
+| **esi_path_query** | **string**| The ESI path and query string (without the datasource parameter). | |
 | **body** | **string**| JSON encoded data. | |
 | **neucore_eve_character** | **string**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] |
 | **neucore_eve_login** | **string**| The EVE login name from which the token should be used, defaults to core.default. | [optional] |
-| **x_compatibility_date** | **string**| The ESI compatibility date. | [optional] |
+| **x_compatibility_date** | **string**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] |
 | **accept_language** | **string**|  | [optional] |
+| **datasource** | **string**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] |
 
 ### Return type
 
@@ -336,7 +340,7 @@ try {
 ## `esiV1()`
 
 ```php
-esiV1($esi_path_query, $datasource, $neucore_eve_character, $neucore_eve_login): string
+esiV1($esi_path_query, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource): string
 ```
 
 See GET /app/v2/esi. The only difference are the return values in case of errors.
@@ -358,13 +362,15 @@ $apiInstance = new Brave\NeucoreApi\Api\ApplicationESIApi(
     new GuzzleHttp\Client(),
     $config
 );
-$esi_path_query = 'esi_path_query_example'; // string
-$datasource = 'datasource_example'; // string
+$esi_path_query = 'esi_path_query_example'; // string | The ESI path and query string (without the datasource parameter).
 $neucore_eve_character = 'neucore_eve_character_example'; // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource'
 $neucore_eve_login = 'neucore_eve_login_example'; // string | The EVE login name from which the token should be used, defaults to core.default.
+$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default.
+$accept_language = 'accept_language_example'; // string
+$datasource = 'datasource_example'; // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token.
 
 try {
-    $result = $apiInstance->esiV1($esi_path_query, $datasource, $neucore_eve_character, $neucore_eve_login);
+    $result = $apiInstance->esiV1($esi_path_query, $neucore_eve_character, $neucore_eve_login, $x_compatibility_date, $accept_language, $datasource);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ApplicationESIApi->esiV1: ', $e->getMessage(), PHP_EOL;
@@ -375,10 +381,12 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **esi_path_query** | **string**|  | |
-| **datasource** | **string**|  | |
+| **esi_path_query** | **string**| The ESI path and query string (without the datasource parameter). | |
 | **neucore_eve_character** | **string**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] |
 | **neucore_eve_login** | **string**| The EVE login name from which the token should be used, defaults to core.default. | [optional] |
+| **x_compatibility_date** | **string**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] |
+| **accept_language** | **string**|  | [optional] |
+| **datasource** | **string**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] |
 
 ### Return type
 
@@ -427,7 +435,7 @@ $apiInstance = new Brave\NeucoreApi\Api\ApplicationESIApi(
 $esi_path_query = 'esi_path_query_example'; // string | The ESI path and query string (without the datasource parameter).
 $neucore_eve_character = 'neucore_eve_character_example'; // string | The EVE character ID those token should be used. Has priority over the query parameter 'datasource'
 $neucore_eve_login = 'neucore_eve_login_example'; // string | The EVE login name from which the token should be used, defaults to core.default.
-$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date.
+$x_compatibility_date = 'x_compatibility_date_example'; // string | The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default.
 $accept_language = 'accept_language_example'; // string
 $datasource = 'datasource_example'; // string | The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token.
 
@@ -446,7 +454,7 @@ try {
 | **esi_path_query** | **string**| The ESI path and query string (without the datasource parameter). | |
 | **neucore_eve_character** | **string**| The EVE character ID those token should be used. Has priority over the query parameter &#39;datasource&#39; | [optional] |
 | **neucore_eve_login** | **string**| The EVE login name from which the token should be used, defaults to core.default. | [optional] |
-| **x_compatibility_date** | **string**| The ESI compatibility date. | [optional] |
+| **x_compatibility_date** | **string**| The ESI compatibility date. If omitted, the date that Neucore uses for all other purposes is used by default. | [optional] |
 | **accept_language** | **string**|  | [optional] |
 | **datasource** | **string**| The EVE character ID those token should be used from the default login to make the ESI request. Optionally followed by a colon and the name of an EVE login to use an alternative ESI token. | [optional] |
 
