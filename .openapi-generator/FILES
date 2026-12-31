@@ -1,6 +1,4 @@
 .gitignore
-.php-cs-fixer.dist.php
-.travis.yml
 README.md
 composer.json
 docs/Api/ApplicationApi.md
@@ -28,7 +26,6 @@ docs/Model/PlayerWithCharacterId.md
 docs/Model/RemovedCharacter.md
 docs/Model/Role.md
 docs/Model/ServiceAccount.md
-git_push.sh
 lib/Api/ApplicationApi.php
 lib/Api/ApplicationCharactersApi.php
 lib/Api/ApplicationESIApi.php
@@ -60,4 +57,3 @@ lib/Model/RemovedCharacter.php
 lib/Model/Role.php
 lib/Model/ServiceAccount.php
 lib/ObjectSerializer.php
-phpunit.xml.dist

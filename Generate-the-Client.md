@@ -23,7 +23,8 @@
 
 - Generate the client:
   ```shell
-  java -jar $GENERATOR_FILE generate -i application-api-3.yml -g php -c openapi-config.json
+  java -jar $GENERATOR_FILE generate -i application-api-3.yml -g php -c openapi-config.json \
+    --global-property apiTests=false,modelTests=false
   ```
 
 - Revert changes in `.gitignore`:
@@ -32,8 +33,6 @@
   ```
 
 - Check changes in `composer.json`, usually they can be reverted.
-
-- In `.openapi-generator/FILES`, delete any new lines that starts with `test/`.
 
 - In `README.md`, undo all changes above `## Getting Started` and increase the version for
   `bravecollective/neucore-api`.
